@@ -15,8 +15,8 @@ const int DEADBAND = 30;
 
 int toSpeed(long us) {
   long d = us - CENTER;
-  if (abs(d) < DEADBAND) return 0;
-  int s = map(us, 1000, 2000, -255, 255);
+  if (labs(d) < DEADBAND) return 0;         
+  int s = map(d, -500, 500, -255, 255);      
   return constrain(s, -255, 255);
 }
 
@@ -47,3 +47,6 @@ void loop() {
   drive(ENA, IN1, IN2, left  * MOTOR_A_DIR);
   drive(ENB, IN3, IN4, right * MOTOR_B_DIR);
 }
+
+
+//developed by Zubad.
